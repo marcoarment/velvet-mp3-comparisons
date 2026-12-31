@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node tools/build.mjs",
+    "build:pages": "node tools/build.mjs --pages",
     "test": "npm run build && node --test tests/*.test.mjs",
     "test:browser": "npm run build && playwright test"
   },

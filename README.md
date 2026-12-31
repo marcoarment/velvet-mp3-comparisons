@@ -1,10 +1,12 @@
 # Velvet MP3 listening test
 
+[Start the blind listening test](https://marcoarment.github.io/velvet-mp3-comparisons/) · [CBR graphs](https://marcoarment.github.io/velvet-mp3/VELVET-COMPARISON.html#cbr) · [Music VBR](https://marcoarment.github.io/velvet-mp3/VELVET-COMPARISON.html#music) · [Browser encoder](https://marcoarment.github.io/velvet-mp3/encoder/)
+
 Compare Velvet MP3 and LAME using a file or microphone recording. **Include Opus (VBR)** adds a third encoder. It starts off. The page runs the encoders in WebAssembly on the listener’s device. It has no server-side component, analytics or remote audio requests.
 
 ## Listening
 
-Open `dist/index.html` in a modern browser after building. For a phone, use the HTTPS site in Safari or Chrome. Microphone access requires permission and a secure context. Some browsers restrict microphones in local files or embedded viewers.
+Open [the live test](https://marcoarment.github.io/velvet-mp3-comparisons/) in Safari or Chrome, or build and open `dist/index.html` offline. Microphone access requires permission and a secure context. Some browsers restrict microphones in local files or embedded viewers.
 
 1. Choose or drop a mono or stereo file. MP3 and M4A or MP4 with AAC or Apple Lossless (ALAC) are supported, including the audio track of a video. WAV, FLAC and other formats depend on browser support. Lossless audio avoids testing artifacts from an earlier lossy encode. Limits are 100 MB and 0.5 seconds to 10 minutes. A long file is decoded in memory, so use a shorter one on a memory-constrained phone.
 2. Alternatively, tap **Record with microphone**. Stop after at least half a second or let the recording end automatically at 30 seconds. Cancel discards the take. Leaving the page during recording also discards it. The microphone is released before playback.
@@ -47,7 +49,9 @@ For a build without tests, run `npm run build`. The standalone page embeds the w
 
 ## GitHub Pages
 
-Push this project as its own repository. In **Settings → Pages**, choose **GitHub Actions** as the source. Run **Publish listening test** from **Actions**. The workflow is manual. It builds and publishes the contents of `dist/` with relative URLs, so a Pages project subdirectory works. For another static host, copy that entire directory including `sources/`. Use HTTPS for microphone access.
+GitHub Pages serves the root of `main`. Run `npm run build:pages` after changing the site, then commit `index.html` and `sources/` with your changes. The standalone page and both source downloads are ready to serve without a server-side build. Keep `.nojekyll` in place.
+
+For another static host, publish the contents of `dist/` over HTTPS so browsers can request microphone permission. The manual **Publish listening test** workflow is an alternative for repositories configured to publish from GitHub Actions.
 
 ## Source separation and rebuilding
 

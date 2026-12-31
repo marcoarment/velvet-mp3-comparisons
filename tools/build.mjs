@@ -1,5 +1,5 @@
 import { build } from "esbuild";
-import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node:fs";
+import { copyFileSync, readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -75,6 +75,12 @@ execFileSync("zip", [
   "decoder/Cargo.lock",
   "decoder/Cargo.toml",
 ]);
+if (process.argv.includes("--pages")) {
+  mkdirSync("sources", { recursive: true });
+  for (const file of ["index.html", "sources/lame-3.100.tar.gz", "sources/rebuild.zip"]) {
+    copyFileSync("dist/" + file, file);
+  }
+}
 console.log(
   "Built dist/index.html (" + (Buffer.byteLength(page) / 1e6).toFixed(2) + " MB) with source downloads.",
 );
