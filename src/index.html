@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data:; worker-src blob:; connect-src data:; base-uri 'none'; form-action 'none'"
+    />
+    <meta
+      name="description"
+      content="Listen blind to Velvet MP3 and LAME, with optional Opus. All audio stays on your device."
+    />
+    <title>Blind listening test · Velvet MP3</title>
+    <link rel="icon" href="data:," />
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">Velvet MP3</div>
+        <nav>
+          <button id="how">How it works</button> · <button id="credits">Codecs &amp; licenses</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="setup">
+        <h1>Blind listening test</h1>
+        <p>
+          Compare Velvet MP3 and LAME using your own audio. You can also include Opus. Listen with
+          headphones, then reveal which is which.
+        </p>
+        <div id="drop">
+          <p>
+            <input
+              id="fileInput"
+              aria-label="Choose an audio file"
+              type="file"
+              accept="audio/*,video/mp4,.mp4,.wav,.flac,.aif,.aiff,.m4a,.mp3,.ogg,.opus,.aac,.webm"
+            />
+          </p>
+          <p class="muted">
+            Choose or drop a WAV, FLAC, MP3, M4A or MP4 file. AAC and Apple Lossless (ALAC) are
+            supported. Lossless audio works best.
+          </p>
+          <button id="record">Record with microphone</button>
+          <span class="muted">Up to 30 seconds</span>
+        </div>
+        <div id="recording" hidden>
+          <p id="micStatus" role="status">Waiting for microphone permission…</p>
+          <p id="meterRow" hidden>
+            <output id="elapsed">0:00</output> / 0:30
+            <meter id="level" aria-label="Microphone level" min="0" max="1" value="0"></meter>
+          </p>
+          <button id="stop" disabled>Stop recording</button>
+          <button id="discard">Cancel</button>
+        </div>
+        <div id="editor" hidden>
+          <div class="line">
+            <div class="filename">
+              <div><strong id="fileName"></strong><small id="fileDetails"></small></div>
+            </div>
+            <button class="quiet" id="remove" aria-label="Remove audio file">Remove</button>
+          </div>
+          <div class="line edit-label"><b>Choose a passage</b><span id="times"></span></div>
+          <div class="overview">
+            <canvas id="fullWave" aria-hidden="true"></canvas
+            ><input id="start" type="range" aria-label="Excerpt start" min="0" value="0" step="0.01" />
+          </div>
+          <div class="line">
+            <button id="preview">Preview</button>
+            <label
+              >Length
+              <select id="length" aria-label="Excerpt length"></select
+            ></label>
+          </div>
+        </div>
+        <div id="loading" hidden role="status">
+          <h2 id="status">Reading audio…</h2>
+          <button class="quiet" id="cancel">Cancel</button>
+        </div>
+        <p id="error" role="alert" hidden></p>
+        <div id="settings">
+          <label class="mode"
+            ><input type="checkbox" role="switch" autocomplete="off" id="includeOpus" />Include Opus
+            (VBR)</label
+          >
+          <label
+            >Encoding preset
+            <select id="rate" aria-label="Encoding preset"></select
+          ></label>
+          <p id="musicNote" class="muted" hidden>
+            V0 uses each MP3 encoder’s highest variable quality setting for music.
+            <span id="musicOpus" hidden>Opus targets the measured LAME V0 rate for this passage.</span>
+          </p>
+        </div>
+        <div id="ready" hidden><button id="begin">Start blind test</button></div>
+        <p class="muted">Your audio stays on this device.</p>
+      </section>
+      <section id="trial" hidden>
+        <div class="line top">
+          <button class="quiet" id="back">Change setup</button><small id="round"></small>
+        </div>
+        <h1 id="question" tabindex="-1">Which sounds closest?</h1>
+        <p id="instruction"></p>
+        <div>
+          <div class="line track-info"><strong id="passage"></strong><span id="target"></span></div>
+          <div class="transport">
+            <button id="toggle" aria-label="Play">Play</button>
+            <div class="seek">
+              <canvas id="excerptWave" aria-hidden="true"></canvas
+              ><input
+                aria-label="Playback position"
+                id="seek"
+                type="range"
+                min="0"
+                value="0"
+                step=".01"
+              />
+            </div>
+            <output for="seek" aria-live="off" id="clock"></output>
+          </div>
+          <div id="tracks" role="group" aria-label="Listen to a version"></div>
+          <p class="shortcut">
+            Space to play or pause <span>·</span> R for reference <span>·</span>
+            <span id="keys"></span> to switch
+          </p>
+          <div id="ballot">
+            <fieldset>
+              <legend>Your choice</legend>
+              <div id="choices"></div>
+            </fieldset>
+            <div class="line reveal-row">
+              <small id="hint" aria-live="polite"></small
+              ><button id="reveal" disabled>Reveal encoders</button>
+            </div>
+          </div>
+          <div id="result" hidden>
+            <div id="mapping"></div>
+            <p id="method"></p>
+            <div class="line">
+              <button class="quiet" id="another">New sample</button
+              ><button id="retry">Shuffle &amp; retry</button>
+            </div>
+          </div>
+        </div>
+        <p id="playError" role="alert" hidden></p>
+      </section>
+    </main>
+
+    <dialog id="guide">
+      <form method="dialog"><button class="close" aria-label="Close">Close</button></form>
+      <h2>How it works</h2>
+      <ol>
+        <li>
+          <b>Pick a passage.</b> Choose up to 30 seconds from a mono or stereo file your browser can
+          decode. Files can be up to 100 MB and 10 minutes long. You can also record up to 30 seconds
+          with your microphone. Stop to keep the recording or cancel to discard it.
+        </li>
+        <li>
+          <b>Choose a preset.</b> Both MP3 encoders use the selected constant rate, average rate (ABR),
+          or V0 quality for music. Optional Opus uses VBR at the selected target. For V0 it targets the
+          measured LAME rate for your passage. Actual rates can differ.
+        </li>
+        <li>
+          <b>Listen blind.</b> The reference is the source excerpt. Switch between randomly assigned
+          samples while it loops. Choose the one closest to the reference, or select “No difference.”
+        </li>
+        <li>
+          <b>Reveal and retry.</b> See the identities and measured rates. A new round shuffles the
+          labels. A preference in one round cannot establish that the difference is audible.
+        </li>
+      </ol>
+      <p>
+        Each encoder receives the same 48 kHz audio. Playback is time-aligned and level-matched. The
+        entire test runs locally in your browser.
+      </p>
+    </dialog>
+    <dialog id="notices">
+      <form method="dialog"><button class="close" aria-label="Close">Close</button></form>
+      <h2>Codecs &amp; licenses</h2>
+      <p>
+        Velvet MP3, LAME 3.100 and libopus 1.6.1 run in WebAssembly. Web Audio decodes the input and both
+        MP3s, with a local Symphonia fallback for MP3, AAC-LC and ALAC. libopus decodes its own packets.
+      </p>
+      <p>
+        This page uses the LAME library under the GNU Library General Public License, version 2 or later.
+        The downloads below include the upstream release and instructions for replacing the encoder.
+      </p>
+      <p>
+        <a href="sources/lame-3.100.tar.gz" download>LAME source archive</a> ·
+        <a href="sources/rebuild.zip" download>Build files &amp; adapters</a>
+      </p>
+      <details>
+        <summary>Third-party notices and licenses</summary>
+        <pre><!--LICENSES--></pre>
+      </details>
+    </dialog>
+    <script type="application/octet-stream" id="module">
+      __VELVET__
+    </script>
+    <script type="application/octet-stream" id="inputDecoder">
+      __INPUT__
+    </script>
+    <script type="application/octet-stream" id="lame">
+      __LAME__
+    </script>
+    <script type="application/octet-stream" id="worker">
+      __WORKER__
+    </script>
+    <script>
+      /*APP*/
+    </script>
+  </body>
+</html>

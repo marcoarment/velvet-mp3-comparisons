@@ -1,0 +1,335 @@
+:root {
+  --link-color: #ad2111;
+  color: #222;
+  background: white;
+  font:
+    18px/1.55 "Avenir Next",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  accent-color: #a62113;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+.wrap {
+  max-width: 660px;
+  padding: 0 20px;
+  margin: auto;
+}
+header {
+  background: var(--link-color);
+  color: #fff;
+  padding: 24px 0 22px;
+}
+.brand {
+  font-size: 30px;
+  line-height: 1.3;
+}
+nav {
+  margin-top: 6px;
+  font-size: 15px;
+}
+main.wrap {
+  padding-block: 34px;
+}
+h1,
+h2 {
+  font-size: 1.5em;
+  font-weight: 500;
+  color: black;
+  line-height: 1.25;
+  margin: 0 0 0.6em;
+}
+h1:focus {
+  outline: none;
+}
+p {
+  margin: 0.75em 0;
+}
+button,
+input,
+select {
+  font: inherit;
+  font-size: 16px;
+  max-width: 100%;
+}
+button,
+select,
+::file-selector-button {
+  padding: 0.3em 0.65em;
+  min-height: 40px;
+}
+button,
+label,
+select,
+input,
+summary,
+::file-selector-button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled {
+  cursor: default;
+}
+button.quiet,
+nav button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--link-color);
+  font: inherit;
+}
+nav button {
+  color: inherit;
+  min-height: 32px;
+}
+a,
+summary {
+  color: var(--link-color);
+}
+button.quiet:hover,
+nav button:hover {
+  text-decoration: underline;
+}
+.muted,
+small,
+#times,
+.track-info span,
+.shortcut,
+#clock,
+#method {
+  font-size: 0.85em;
+  color: #666;
+}
+#settings,
+#drop,
+#recording,
+#editor,
+#loading {
+  margin: 1.5em 0;
+}
+#drop.over {
+  outline: 2px dashed #ad2111;
+  outline-offset: 8px;
+}
+#drop input {
+  display: block;
+  width: 100%;
+}
+#record + span {
+  display: inline-block;
+  margin: 5px;
+}
+#settings label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0.75em 0;
+  width: fit-content;
+}
+#settings input,
+#choices input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+#settings .mode {
+  min-height: 40px;
+}
+#loading h2 {
+  font-size: 1em;
+}
+[role="alert"] {
+  color: #a31206;
+}
+.line,
+.transport {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.filename,
+.track-info strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.filename small,
+#tracks small {
+  display: block;
+}
+.edit-label,
+.track-info,
+.reveal-row,
+#result .line {
+  margin-top: 1em;
+}
+#times,
+.track-info span,
+#clock {
+  white-space: nowrap;
+}
+.overview,
+.seek {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+  height: 70px;
+  margin: 10px 0;
+}
+canvas,
+input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+input[type="range"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  touch-action: pan-y;
+}
+.overview:focus-within,
+.seek:focus-within {
+  outline: 2px solid #ad2111;
+}
+.top {
+  margin-bottom: 1em;
+}
+#toggle {
+  min-width: 75px;
+}
+#tracks,
+#choices {
+  display: flex;
+  gap: 10px;
+}
+#tracks button {
+  flex: 1;
+  min-height: 48px;
+  padding: 6px;
+}
+#tracks button[aria-pressed="true"] {
+  outline: 2px solid #ad2111;
+  outline-offset: 1px;
+  font-weight: bold;
+}
+#tracks .heard:after {
+  content: " ✓";
+  color: var(--link-color);
+}
+.shortcut {
+  font-size: 14px;
+}
+#ballot,
+#result {
+  margin-top: 1.5em;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+legend {
+  font-weight: 600;
+  padding: 0;
+}
+#choices {
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+#choices label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+#mapping > div {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  padding: 6px 0;
+}
+.chosen {
+  color: var(--link-color);
+}
+dialog {
+  color: #222;
+  border: 1px solid #aaa;
+  max-width: min(560px, 94vw);
+  max-height: 88dvh;
+  font-size: 16px;
+  padding: 22px;
+}
+dialog .close {
+  float: right;
+}
+dialog li {
+  margin: 0.65em 0;
+}
+dialog ol {
+  padding-left: 1.25em;
+}
+pre {
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 560px) {
+  :root {
+  --link-color: #ad2111;
+    font-size: 16px;
+  }
+  header {
+    padding: 16px 0 12px;
+  }
+  nav button {
+    min-height: 40px;
+  }
+  main.wrap {
+    padding-block: 24px;
+  }
+  #tracks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #tracks button:first-child:nth-last-child(3) {
+    grid-column: 1/-1;
+  }
+  .shortcut {
+    display: none;
+  }
+  #choices {
+    gap: 0 16px;
+  }
+  .reveal-row,
+  #result .line,
+  .track-info {
+    flex-wrap: wrap;
+  }
+  #editor label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  button,
+  select,
+  ::file-selector-button {
+    min-height: 44px;
+  }
+  .line {
+    gap: 6px;
+  }
+  #clock {
+    font-size: 12px;
+  }
+}
