@@ -57,7 +57,7 @@ For another static host, publish the contents of `dist/` over HTTPS so browsers 
 
 Keep the dependency direction one way. This project imports Velvet’s release WebAssembly and public JavaScript adapter from `vendor/velvet/`. There is no build dependency on a Velvet checkout. Keep third-party codec code, dependencies, comparison bundles and source downloads out of the Velvet MP3 repository. To update Velvet, replace its binary and adapter together with the matching notices and rerun the tests.
 
-The included Velvet WASM has SHA-256 `fc91539463aa9f9d4bc8a9554ec7fabf94d9adc8b495dedfa335606d6f389874`. Its 0BSD and CC0 notices accompany the binary. The other packages are pinned in the lockfile.
+The included Velvet WASM has SHA-256 `0fc277fa06586307ce1ecf526794dc3ae1b766f7685ccc7230744259948d3c85`. Its 0BSD and CC0 notices accompany the binary. The other packages are pinned in the lockfile.
 
 - [LAME 3.100](https://deb.debian.org/debian/pool/main/l/lame/lame_3.100.orig.tar.gz) is built from the checksum-verified upstream archive under LGPL 2.0 or later. The browser adapter calls its exported C API. The page ships with the WASM binary, notices and a separate download for the original archive.
 - [Symphonia 0.5.5](https://crates.io/crates/symphonia/0.5.5) provides the input fallback. The unmodified crates are pinned in `decoder/Cargo.lock`. Source links and the MPL 2.0 text are in `vendor/input/NOTICES`.
